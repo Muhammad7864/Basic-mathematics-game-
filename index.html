@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Adventure for Kids 🚀</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Floating background decorations -->
+  <div class="bg-shapes" aria-hidden="true">
+    <span class="shape s1">⭐</span><span class="shape s2">🌙</span>
+    <span class="shape s3">✨</span><span class="shape s4">🌟</span>
+    <span class="shape s5">💫</span><span class="shape s6">⭐</span>
+  </div>
+
+  <!-- Sound toggle button -->
+  <button id="muteBtn" class="mute-btn" title="Toggle Sound" aria-label="Toggle sound">🔊</button>
+
+  <!-- Confetti layer -->
+  <div id="confettiContainer" class="confetti-container" aria-hidden="true"></div>
+
+  <!-- ===== HOME SCREEN ===== -->
+  <div id="homeScreen" class="screen active">
+    <div class="home-content">
+      <div class="mascot" role="img" aria-label="Rocket mascot">🚀</div>
+      <h1 class="app-title">Math Adventure<br /><span>for Kids!</span></h1>
+      <p class="app-subtitle">Learn maths the fun way!</p>
+      <div class="home-buttons">
+        <button class="btn btn-start" onclick="showScreen('levelSelectScreen')">▶ Start Game</button>
+        <button class="btn btn-secondary" onclick="showScreen('scoreBoardScreen')">🏆 Score Board</button>
+        <button class="btn btn-secondary" onclick="showScreen('levelSelectScreen')">🎮 Choose Level</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LEVEL SELECT SCREEN ===== -->
+  <div id="levelSelectScreen" class="screen">
+    <div class="screen-inner">
+      <button class="back-btn" onclick="showScreen('homeScreen')">← Back</button>
+      <h2 class="screen-title">Choose Your Adventure</h2>
+      <div class="difficulty-row">
+        <button class="diff-btn active" data-diff="easy"   onclick="selectDifficulty('easy',this)">🌱 Easy</button>
+        <button class="diff-btn"        data-diff="medium" onclick="selectDifficulty('medium',this)">🔥 Medium</button>
+        <button class="diff-btn"        data-diff="hard"   onclick="selectDifficulty('hard',this)">💎 Hard</button>
+      </div>
+      <div class="level-grid">
+        <button class="level-card" onclick="startGame(1)">
+          <span class="level-icon">➕</span>
+          <span class="level-name">Addition</span>
+          <span class="level-label">Level 1</span>
+        </button>
+        <button class="level-card" onclick="startGame(2)">
+          <span class="level-icon">➖</span>
+          <span class="level-name">Subtraction</span>
+          <span class="level-label">Level 2</span>
+        </button>
+        <button class="level-card" onclick="startGame(3)">
+          <span class="level-icon">✖️</span>
+          <span class="level-name">Multiplication</span>
+          <span class="level-label">Level 3</span>
+        </button>
+        <button class="level-card" onclick="startGame(4)">
+          <span class="level-icon">➗</span>
+          <span class="level-name">Division</span>
+          <span class="level-label">Level 4</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GAME SCREEN ===== -->
+  <div id="gameScreen" class="screen">
+    <div class="screen-inner game-inner">
+      <div class="hud">
+        <div class="hud-item">
+          <span class="hud-label">Score</span>
+          <span class="hud-value" id="scoreDisplay">0</span>
+        </div>
+        <div class="hud-item hud-timer-wrap">
+          <span class="hud-label">Time</span>
+          <span class="hud-value" id="timerDisplay">10</span>
+          <svg class="timer-ring" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="18" fill="none" stroke="#fff3" stroke-width="4"/>
+            <circle id="timerCircle" cx="22" cy="22" r="18" fill="none"
+                    stroke="#fff" stroke-width="4"
+                    stroke-dasharray="113" stroke-dashoffset="0"
+                    stroke-linecap="round" transform="rotate(-90 22 22)"/>
+          </svg>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Question</span>
+          <span class="hud-value" id="qCounter">1/10</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="stars-row" id="starsRow"></div>
+      <div class="question-card" id="questionCard">
+        <div class="question-op-badge" id="opBadge">➕</div>
+        <p class="question-text" id="questionText">2 + 3 = ?</p>
+      </div>
+      <div class="choices-grid" id="choicesGrid"></div>
+      <div class="feedback-msg" id="feedbackMsg"></div>
+    </div>
+  </div>
+
+  <!-- ===== SCORE BOARD SCREEN ===== -->
+  <div id="scoreBoardScreen" class="screen">
+    <div class="screen-inner">
+      <button class="back-btn" onclick="showScreen('homeScreen')">← Back</button>
+      <h2 class="screen-title">🏆 Hall of Fame</h2>
+      <div class="scoreboard-list" id="scoreboardList"></div>
+      <button class="btn btn-danger" onclick="clearScores()">🗑 Clear Scores</button>
+    </div>
+  </div>
+
+  <!-- ===== END SCREEN ===== -->
+  <div id="endScreen" class="screen">
+    <div class="screen-inner">
+      <div class="end-trophy" id="endTrophy">🏆</div>
+      <h2 class="screen-title" id="endTitle">Well Done!</h2>
+      <p class="end-msg" id="endMsg"></p>
+      <div class="end-stats">
+        <div class="stat-card">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-num" id="endScore">0</span>
+          <span class="stat-lbl">Score</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">✅</span>
+          <span class="stat-num" id="endCorrect">0</span>
+          <span class="stat-lbl">Correct</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">❌</span>
+          <span class="stat-num" id="endWrong">0</span>
+          <span class="stat-lbl">Wrong</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🎯</span>
+          <span class="stat-num" id="endAccuracy">0%</span>
+          <span class="stat-lbl">Accuracy</span>
+        </div>
+      </div>
+      <div class="end-buttons">
+        <button class="btn btn-start" onclick="restartGame()">🔄 Play Again</button>
+        <button class="btn btn-secondary" onclick="showScreen('levelSelectScreen')">📚 Pick Level</button>
+        <button class="btn btn-secondary" onclick="showScreen('homeScreen')">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
